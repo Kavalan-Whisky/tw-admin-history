@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣行政區演變史 🗂️｜從原住民部落到六都的四百年</title>
+<meta name="description" content="互動時間軸看台灣行政區演變：史前原住民、荷西、明鄭、清領、日治、戰後到現代六都；各時代行政單位、示意圖、大事紀與縣市沿革查詢。">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf7;--ink:#2c2418;--muted:#7a6c55;--line:#e3d7bf;--accent:#b03a2e;--accent2:#1d6f5c;--gold:#c9932b;--radius:18px;--shadow:0 6px 22px rgba(80,60,20,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#efe3cb,#f6f1e7 340px);color:var(--ink);line-height:1.6}
+button,input,select{font:inherit}a{color:var(--accent2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 44px}
+header{padding:34px 0 12px;text-align:center}
+.logo{font-size:52px;line-height:1}
+h1{margin:8px 0 4px;font-size:clamp(28px,6vw,44px);letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 auto;max-width:680px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;box-shadow:var(--shadow)}
+.stat b{color:var(--accent)}
+section{margin-top:26px}h2{font-size:22px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.era-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.era-tab{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;cursor:pointer;text-align:left}
+.era-tab small{display:block;color:var(--muted);font-size:12px}
+.era-tab[aria-pressed=true]{border-color:var(--accent);background:#fdf0ec;font-weight:700}
+#eraSlider{width:100%;accent-color:var(--accent);margin-top:14px}
+.slider-ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.era-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.era-badge{font-size:40px;background:#f3e8d2;border:1px solid var(--line);border-radius:16px;padding:8px 14px;line-height:1.2}
+.era-head h3{margin:0;font-size:26px}
+.era-meta{color:var(--muted);font-size:14px}
+.era-meta b{color:var(--accent)}
+.grid2{display:grid;gap:18px}
+@media(min-width:860px){.grid2{grid-template-columns:340px 1fr}}
+/* 示意圖 */
+.schematic{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:64px;gap:6px;max-width:330px;margin:0 auto}
+.region-cell{border-radius:12px;border:2px solid rgba(0,0,0,.12);color:#fff;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;padding:4px;text-align:center}
+.region-cell small{font-weight:400;font-size:11px;opacity:.92}
+.region-cell[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.region-cell.dim{opacity:.35}
+.schematic-note{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+.units{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.unit{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+.unit:hover{border-color:var(--accent)}
+.unit .uname{font-weight:800;font-size:17px}
+.unit .utype{color:var(--muted);font-size:12.5px}
+.unit .umodern{color:var(--accent2);font-size:12.5px;margin-top:2px}
+#unitDetail{margin-top:14px;border-left:5px solid var(--gold);background:#fbf4e2;border-radius:0 14px 14px 0;padding:14px 16px;display:none}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.events li:last-child{border-bottom:none}
+.events .yr{font-weight:800;color:var(--accent);min-width:86px}
+.search-row{display:grid;gap:10px}
+@media(min-width:720px){.search-row{grid-template-columns:1fr auto}}
+.search-row input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent2);color:#fff;border-color:var(--accent2);font-weight:700}
+.county-timeline{list-style:none;margin:14px 0 0;padding:0}
+.county-timeline li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.county-timeline li:last-child{border-bottom:none}
+.county-timeline .era-name{font-weight:800;color:var(--accent2);min-width:118px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted)}
+tr[data-era-row]{cursor:pointer}tr[data-era-row]:hover{background:#fbf4e2}
+.quiz-q{font-weight:700;font-size:17px;margin:0 0 10px}
+.quiz-opts{display:grid;gap:8px}
+@media(min-width:720px){.quiz-opts{grid-template-columns:1fr 1fr}}
+.quiz-opt{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;cursor:pointer;text-align:left}
+.quiz-opt.correct{background:#e2f2e9;border-color:var(--accent2);font-weight:700}
+.quiz-opt.wrong{background:#fde8e8;border-color:var(--accent)}
+#quizFeedback{margin-top:12px;color:var(--muted)}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 20px;cursor:pointer;font-weight:700}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🗂️</div>
+  <h1>台灣行政區演變史</h1>
+  <p class="sub">從原住民部落、荷蘭東印度公司的商館、清代的一府三縣、日治五州三廳，一路到今天的六都——四百年的行政地圖，一次看懂。</p>
+  <div class="stats" id="statBar"></div>
+</header>
+
+<section>
+  <h2>🕰️ 選擇時代</h2>
+  <div class="era-tabs" id="eraTabs" role="group" aria-label="時代選擇"></div>
+  <input type="range" id="eraSlider" min="0" max="6" step="1" value="3" aria-label="時代時間軸滑桿">
+  <div class="slider-ticks" id="sliderTicks"></div>
+</section>
+
+<section>
+  <div class="card" id="eraCard"></div>
+</section>
+
+<section>
+  <div class="grid2">
+    <div class="card">
+      <h2>🗺️ 區域示意圖</h2>
+      <div class="schematic" id="schematic"></div>
+      <p class="schematic-note">示意圖：僅表示南北／東西相對位置，非實際疆界。點按區域可篩選右側行政單位，再點一次取消。</p>
+      <div id="regionInfo" class="schematic-note"></div>
+    </div>
+    <div class="card">
+      <h2 id="unitsTitle">🏛️ 行政單位</h2>
+      <div class="units" id="unitGrid"></div>
+      <div id="unitDetail"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>📜 本時代大事紀</h2>
+    <ul class="events" id="eventList"></ul>
+  </div>
+</section>
+
+<section>
+  <h2>🔎 縣市沿革查詢</h2>
+  <div class="card">
+    <div class="search-row">
+      <input type="search" id="countySearch" placeholder="輸入縣市名搜尋，例如：台南、桃園、花蓮…" aria-label="搜尋縣市">
+      <button class="btn secondary" id="countyClear">清除</button>
+    </div>
+    <div class="chips" id="countyChips"></div>
+    <div id="countyDetail"></div>
+  </div>
+</section>
+
+<section>
+  <h2>📊 七個時代總覽</h2>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>時代</th><th>期間</th><th>制度</th><th>單位數（本頁收錄）</th><th>約略人口</th></tr></thead>
+      <tbody id="overviewBody"></tbody>
+    </table>
+    <p style="color:var(--muted);font-size:13px;margin:10px 0 0">人口為各時代史料／普查之約略值，早期數字不確定性高，僅供量級參考。點按列可跳至該時代。</p>
+  </div>
+</section>
+
+<section>
+  <h2>🎓 小測驗</h2>
+  <div class="card" id="quizCard"></div>
+</section>
+
+<footer>
+  <p><b>免責聲明：</b>本網站內容為整理摘要，行政區劃與人口數字多經簡化、取約略值，學術引用請查官方史料（如國史館台灣文獻館、內政部戶政司、各縣市志）。示意圖非實際疆界，勿作測量或權利主張依據。本站為非營利教育／資訊用途。</p>
+</footer>
+</div>
+<script>
+"use strict";
+var REGIONS=["北","中","南","東","離島"];
+var REGION_LABEL={"北":"北部","中":"中部","南":"南部","東":"東部","離島":"離島"};
+/* 單位欄位：[名稱, 層級/類型, 區域, 說明, 約當今日] */
+var ERAS=[
+{id:"prehistoric",name:"史前／原住民",period:"約 1624 年以前",start:null,end:1624,icon:"🪶",color:"#7a5c3e",
+ system:"部落社會，無中央行政區劃",population:"不詳（推估原住民數萬至十餘萬）",
+ desc:"台灣原住民屬南島語族，依語言與文化分為平埔族群（西拉雅、凱達格蘭、噶瑪蘭、道卡斯、巴宰、洪雅、邵、馬卡道等）與高山族群（泰雅、賽夏、布農、鄒、魯凱、排灣、卑南、阿美、達悟等）。社會以部落（社）為單位，各社自治，偶有部落聯盟（如大肚王國），沒有現代意義的行政區劃。漢人漁民、商人與海盜（如顏思齊、鄭芝龍）則在西南沿海季節性活動。",
+ units:[
+  ["西拉雅族（新港社等）","平埔族群","南","分布於台南、高雄平原，荷蘭人最早接觸並傳教、羅馬字拼音的族群。","台南、高雄一帶"],
+  ["凱達格蘭族","平埔族群","北","分布於台北盆地與北海岸，淡水、基隆一帶的原住民族群。","台北、新北、基隆"],
+  ["噶瑪蘭族","平埔族群","東","蘭陽平原的原住民族群，「宜蘭」地名即源自噶瑪蘭。","宜蘭"],
+  ["道卡斯族","平埔族群","中","分布於新竹、苗栗沿海平原，竹塹社為著名大社。","新竹、苗栗"],
+  ["巴宰族","平埔族群","中","分布於台中、苗栗內陸，岸裡社在清代為重要番社。","台中、苗栗"],
+  ["大肚王國","部落聯盟","中","17 世紀台中一帶拍瀑拉族等部落組成的聯盟，荷蘭人稱其首領為「Quataong」。","台中、彰化沿海"],
+  ["泰雅族","高山族群","北","分布於北部與中部山區，紋面與織布文化著名。","桃園、新竹、苗栗、台中、南投、宜蘭山區"],
+  ["布農族","高山族群","中","分布於中央山脈中段，八部合音（祈禱小米豐收歌）聞名。","南投、花蓮、台東、高雄山區"],
+  ["排灣族","高山族群","南","分布於南部山區，階級社會與琉璃珠、陶壺文化著名。","屏東、台東"],
+  ["阿美族","高山族群","東","人口最多的原住民族群，分布花東縱谷與海岸，豐年祭盛大。","花蓮、台東"],
+  ["卑南族","高山族群","東","分布於台東平原，少年會所與大獵祭文化。","台東"],
+  ["達悟族","高山族群","離島","蘭嶼的原住民族群，飛魚文化與拼板舟聞名。","蘭嶼（台東縣）"]
+ ],
+ events:[
+  ["約 5,000 年前","大坌坑文化，新石器時代開始，農業與陶器出現。"],
+  ["約 400 年前","南島語族各族群已遍布全島平原與山區，部落自治。"],
+  ["1544 年前後","葡萄牙船員望見台灣，驚呼「Ilha Formosa」（美麗之島）——傳統說法。"],
+  ["1603 年","明朝將領沈有容登台驅逐倭寇，陳第撰《東番記》記錄原住民社會。"],
+  ["1621 年前後","顏思齊、鄭芝龍等漢人海商集團在西南沿海活動。"]
+ ]},
+{id:"dutch-spanish",name:"荷西時期",period:"1624 – 1662",start:1624,end:1662,icon:"⛵",color:"#c46a1b",
+ system:"荷蘭東印度公司殖民統治；北部西班牙殖民（1626–1642）",population:"原住民約 10 萬上下；漢人移民約 2–3 萬（估計）",
+ desc:"1624 年荷蘭東印度公司（VOC）在大員（今台南安平）建熱蘭遮城，以台灣為東亞轉運站，招募漢人開墾、向原住民村社徵稅並傳教。1626 年西班牙人占領北台灣（基隆、淡水），1642 年被荷蘭人驅逐，荷蘭勢力及於全島沿海。此時沒有縣市制度，統治單位是城堡、市鎮與歸順的原住民村社。",
+ units:[
+  ["熱蘭遮城（大員）","荷蘭總部","南","VOC 在台統治中心，今台南安平古堡前身。","台南市安平區"],
+  ["普羅民遮城（赤崁）","城堡／市鎮","南","1653 年建於赤崁，漢人市鎮中心，今赤崁樓。","台南市中西區"],
+  ["大員市鎮","漢人市鎮","南","安平一帶的漢人聚落與商館區。","台南市安平區"],
+  ["新港社","原住民村社","南","西拉雅族大社，荷蘭傳教與新港文書發源地。","台南市新市區"],
+  ["蕭壟社","原住民村社","南","西拉雅族大社，今佳里。","台南市佳里區"],
+  ["麻豆社","原住民村社","南","西拉雅族大社，曾與荷蘭人爆發衝突後歸順。","台南市麻豆區"],
+  ["目加溜灣社","原住民村社","南","西拉雅族村社，今善化。","台南市善化區"],
+  ["淡水（聖多明哥城）","西班牙據點","北","1628 年西班牙人建城，後荷蘭人改建為紅毛城。","新北市淡水區"],
+  ["基隆（聖薩爾瓦多城）","西班牙據點","北","1626 年西班牙人登陸和平島建城，1642 年遭荷蘭攻陷。","基隆市"],
+  ["雞籠／淡水荷蘭據點","荷蘭據點","北","1642 年後荷蘭接管北部，設商館與駐軍。","基隆、淡水"],
+  ["澎湖","荷蘭前哨","離島","1622 年荷蘭人曾占澎湖，1624 年轉進大員後仍為航線節點。","澎湖縣"]
+ ],
+ events:[
+  ["1624 年","荷蘭東印度公司進占大員，建熱蘭遮城。"],
+  ["1626 年","西班牙人占領基隆，後及淡水。"],
+  ["1635–1636 年","荷蘭征服台南周邊村社，統治擴及西南平原。"],
+  ["1642 年","荷蘭驅逐西班牙人，控制北台灣。"],
+  ["1652 年","郭懷一事件，漢人農民起事遭鎮壓。"],
+  ["1661–1662 年","鄭成功攻台，荷蘭投降，結束 38 年統治。"]
+ ]},
+{id:"zheng",name:"明鄭時期",period:"1662 – 1683",start:1662,end:1683,icon:"🏯",color:"#8e44ad",
+ system:"承天府＋天興、萬年二縣（後改州）",population:"漢人約 12 萬（常見估計）",
+ desc:"1662 年鄭成功驅逐荷蘭人，以台灣為反清復明基地，改台灣為「東都」，設承天府與天興縣、萬年縣，實施屯田。鄭經繼位後改東都為東寧，天興、萬年升為州，漢人移民與開墾大幅增加，統治範圍由西南平原向北、向南擴展，但東部與山區仍為原住民領域。",
+ units:[
+  ["承天府","府","南","明鄭最高行政單位，府治在今台南赤崁一帶。","台南市"],
+  ["天興縣（後天興州）","縣／州","南","轄承天府以北地區，約今台南以北至嘉義、雲林一帶。","台南以北、嘉義、雲林"],
+  ["萬年縣（後萬年州）","縣／州","南","轄承天府以南地區，約今台南以南至高雄、屏東一帶。","台南以南、高雄、屏東"],
+  ["澎湖安撫司","安撫司","離島","管理澎湖軍民事務。","澎湖縣"],
+  ["南北路安撫司","安撫司","中","鄭經時期向北擴墾，設安撫司管理新拓地區與原住民事務。","中部一帶"]
+ ],
+ events:[
+  ["1662 年","鄭成功攻下熱蘭遮城，設東都、承天府、天興與萬年二縣。"],
+  ["1662 年","鄭成功逝世，鄭經繼位，改東都為東寧。"],
+  ["1664 年","鄭經改天興、萬年二縣為州。"],
+  ["1670 年代","陳永華輔政，屯田、興學（建孔廟）、製鹽糖，移民日增。"],
+  ["1683 年","施琅攻台，澎湖海戰後鄭克塽降清，明鄭結束。"]
+ ]},
+{id:"qing",name:"清領時期",period:"1683 – 1895",start:1683,end:1895,icon:"🐉",color:"#1d6f5c",
+ system:"一府三縣 → 三府十一縣三廳一州（1887 建省後）",population:"1684 年約 10 餘萬；1893 年約 254 萬",
+ desc:"1683 年清廷領台，1684 年設台灣府隸屬福建省，下轄台灣、鳳山、諸羅三縣。隨著漢人開墾北上與入山，陸續增設彰化縣、淡水廳、澎湖廳、噶瑪蘭廳等。1874 年牡丹社事件後積極開山撫番，1885 年台灣建省，劉銘傳推動近代化建設；1887 年定為三府（台北、台灣、台南）十一縣三廳一州的格局，東部設台東直隸州。",
+ units:[
+  ["台北府","府","北","1875 年設，府治台北城，轄淡水、新竹、宜蘭三縣與基隆廳。","台北、新北、基隆、桃園、新竹、宜蘭"],
+  ["台灣府","府","中","1887 年府治移至台中（台灣省城），轄台灣、彰化、雲林、苗栗四縣與埔里社廳。","台中、彰化、南投、雲林、苗栗"],
+  ["台南府","府","南","原台灣府改稱，轄安平、嘉義、鳳山、恆春四縣與澎湖廳。","台南、嘉義、高雄、屏東、澎湖"],
+  ["台東直隸州","直隸州","東","1887 年設，管理東部後山地區，州治卑南（今台東）。","台東、花蓮"],
+  ["淡水縣","縣","北","轄台北盆地與北海岸，縣治艋舺（今萬華）。","台北、新北西部"],
+  ["新竹縣","縣","北","原淡水廳南部，1875 年改縣，轄桃竹苗沿海。","桃園、新竹、苗栗北部"],
+  ["宜蘭縣","縣","東","原噶瑪蘭廳，1875 年改縣。","宜蘭縣"],
+  ["基隆廳","廳","北","1887 年設廳，管理基隆港與煤礦。","基隆、新北東北部"],
+  ["台灣縣","縣","中","1684 年首設三縣之一，後縣治在台中一帶。","台中、南投"],
+  ["彰化縣","縣","中","1723 年自諸羅縣分出，彰化建城。","彰化縣"],
+  ["雲林縣","縣","中","1887 年新設，縣治斗六。","雲林縣"],
+  ["苗栗縣","縣","中","1887 年自新竹縣分出。","苗栗縣"],
+  ["埔里社廳","廳","中","管理埔里盆地與山區原住民事務。","南投縣埔里一帶"],
+  ["安平縣","縣","南","原台灣縣，1887 年改名安平縣，轄台南一帶。","台南市"],
+  ["嘉義縣","縣","南","原諸羅縣，1787 年因林爽文事件改名嘉義。","嘉義縣市"],
+  ["鳳山縣","縣","南","1684 年首設三縣之一，轄高雄、屏東平原。","高雄、屏東"],
+  ["恆春縣","縣","南","1875 年牡丹社事件後設縣，建恆春城。","屏東縣恆春半島"],
+  ["澎湖廳","廳","離島","1731 年設廳，廳治媽宮（今馬公）。","澎湖縣"]
+ ],
+ events:[
+  ["1684 年","設台灣府，轄台灣、鳳山、諸羅三縣（一府三縣）。"],
+  ["1723 年","增設彰化縣與淡水廳，統治北擴。"],
+  ["1731 年","設澎湖廳。"],
+  ["1787 年","林爽文事件後，諸羅縣改名嘉義縣。"],
+  ["1812 年","設噶瑪蘭廳（今宜蘭），東北部納入版圖。"],
+  ["1874 年","牡丹社事件，沈葆楨來台開山撫番。"],
+  ["1875 年","增設台北府，台灣成二府八縣四廳。"],
+  ["1885 年","台灣建省，劉銘傳為首任巡撫。"],
+  ["1887 年","定三府十一縣三廳一州格局。"],
+  ["1895 年","甲午戰敗，馬關條約割讓台灣與澎湖予日本。"]
+ ]},
+{id:"japanese",name:"日治時期",period:"1895 – 1945",start:1895,end:1945,icon:"🌸",color:"#b03a2e",
+ system:"縣廳制 → 二十廳 → 五州三廳（1920 年起）",population:"1905 年約 304 萬；1943 年約 642 萬",
+ desc:"1895 年日本領台，初期設三縣一廳，經多次調整：1901 年二十廳、1909 年十二廳，1920 年地方制度改革定為五州（台北、新竹、台中、台南、高雄）二廳（花蓮港、台東），1926 年增澎湖廳成五州三廳，沿用至 1945 年。州下設郡、市，廳下設支廳；同時完成土地調查、戶口普查與現代化基礎建設，也伴隨殖民統治與抗日事件。",
+ units:[
+  ["台北州","州","北","州治台北市，轄基隆、宜蘭等郡市，為全台政經中心。","台北、新北、基隆、宜蘭"],
+  ["新竹州","州","北","州治新竹市，轄桃園、新竹、苗栗一帶。","桃園、新竹、苗栗"],
+  ["台中州","州","中","州治台中市，轄彰化、南投等郡。","台中、彰化、南投"],
+  ["台南州","州","南","州治台南市，轄嘉義、雲林等郡市。","台南、嘉義、雲林"],
+  ["高雄州","州","南","州治高雄市，轄屏東、鳳山等郡。","高雄、屏東"],
+  ["花蓮港廳","廳","東","廳治花蓮港（今花蓮市），東部開發據點。","花蓮縣"],
+  ["台東廳","廳","東","廳治台東（今台東市），轄台東與蘭嶼、綠島。","台東縣"],
+  ["澎湖廳","廳","離島","1926 年自高雄州分出設廳，廳治馬公。","澎湖縣"],
+  ["台北市","市","北","1920 年設市，台灣總督府所在地。","台北市"],
+  ["台中市","市","中","1920 年設市，中部中心。","台中市"],
+  ["台南市","市","南","1920 年設市，古都。","台南市"],
+  ["高雄市","市","南","1924 年設市，港都快速發展。","高雄市"],
+  ["基隆市","市","北","1924 年設市，北台灣第一大港。","基隆市"]
+ ],
+ events:[
+  ["1895 年","馬關條約割台，台灣民主國成立又迅速瓦解，日本領台。"],
+  ["1898 年","兒玉源太郎、後藤新平推動土地調查與舊慣調查。"],
+  ["1901 年","廢縣置廳，全台二十廳。"],
+  ["1905 年","第一次臨時台灣戶口調查，人口約 304 萬。"],
+  ["1920 年","地方制度改革，定五州二廳，設台北、台中、台南等市。"],
+  ["1926 年","增設澎湖廳，成五州三廳。"],
+  ["1930 年","霧社事件，賽德克族抗日。"],
+  ["1935 年","新竹—台中地震；始政四十年博覽會。"],
+  ["1945 年","日本戰敗投降，台灣由中華民國接管。"]
+ ]},
+{id:"postwar",name:"戰後／中華民國",period:"1945 – 2010",start:1945,end:2010,icon:"🏙️",color:"#2e5f8a",
+ system:"台灣省（縣市）＋台北、高雄二直轄市",population:"1945 年約 609 萬；1970 年約 1,468 萬；2000 年約 2,228 萬",
+ desc:"1945 年中華民國接管台灣，設台灣省，初期八縣九省轄市；1950 年地方自治實施，調整為十六縣五省轄市（另有陽明山管理局）。1967 年台北市升格直轄市，1979 年高雄市升格；1982 年新竹、嘉義升格省轄市。1998 年台灣省政府功能業務與組織調整（凍省），縣市改由中央直接監督，行政格局逐步走向今日的六都時代。",
+ units:[
+  ["台北市（直轄市）","直轄市","北","1967 年升格直轄市，首都所在。","台北市"],
+  ["高雄市（直轄市）","直轄市","南","1979 年升格直轄市，南部港都。","高雄市"],
+  ["台北縣","縣","北","環繞台北市，人口成長最快的縣，2010 年升格新北市。","新北市"],
+  ["桃園縣","縣","北","工業與國際機場所在，2014 年升格桃園市。","桃園市"],
+  ["新竹縣／市","縣／省轄市","北","1982 年新竹市升格省轄市，科學園區帶動發展。","新竹縣、新竹市"],
+  ["苗栗縣","縣","中","客家文化重鎮。","苗栗縣"],
+  ["台中縣／市","縣／省轄市","中","2010 年縣市合併升格台中市。","台中市"],
+  ["彰化縣","縣","中","人口最多的縣（之一），農業與中小企業重鎮。","彰化縣"],
+  ["南投縣","縣","中","全台唯一不靠海的縣，日月潭所在。","南投縣"],
+  ["雲林縣","縣","中","農業大縣，濁水溪沖積平原。","雲林縣"],
+  ["嘉義縣／市","縣／省轄市","南","1982 年嘉義市升格省轄市。","嘉義縣、嘉義市"],
+  ["台南縣／市","縣／省轄市","南","2010 年縣市合併升格台南市。","台南市"],
+  ["高雄縣","縣","南","2010 年與高雄市合併。","高雄市（原縣區）"],
+  ["屏東縣","縣","南","國境之南，墾丁與農業。","屏東縣"],
+  ["宜蘭縣","縣","東","蘭陽平原，雪山隧道通車後與台北往來大增。","宜蘭縣"],
+  ["花蓮縣","縣","東","面積最大的縣，太魯閣與東海岸。","花蓮縣"],
+  ["台東縣","縣","東","縱谷與離島蘭嶼、綠島。","台東縣"],
+  ["澎湖縣","縣","離島","群島縣，漁業與觀光。","澎湖縣"],
+  ["金門縣","縣","離島","戰地政務至 1992 年解除，小三通門戶。","金門縣"],
+  ["連江縣（馬祖）","縣","離島","馬祖列島，戰地政務至 1992 年解除。","連江縣"]
+ ],
+ events:[
+  ["1945 年","中華民國接管台灣，設台灣省行政長官公署。"],
+  ["1947 年","二二八事件，後改設台灣省政府。"],
+  ["1949 年","中央政府遷台，台灣人口因移民大增。"],
+  ["1950 年","實施地方自治，十六縣五省轄市格局形成。"],
+  ["1967 年","台北市升格直轄市。"],
+  ["1979 年","高雄市升格直轄市。"],
+  ["1982 年","新竹市、嘉義市升格省轄市。"],
+  ["1992 年","金門、馬祖解除戰地政務。"],
+  ["1998 年","凍省：台灣省政府功能業務與組織調整。"],
+  ["2010 年","五都改制：新北、台中、台南、高雄升格／合併。"]
+ ]},
+{id:"modern",name:"現代（六都時代）",period:"2010 – 現在",start:2010,end:null,icon:"🌆",color:"#6c3483",
+ system:"6 直轄市＋13 縣＋3 市（共 22 個縣市）",population:"約 2,340 萬（2024 年）",
+ desc:"2010 年新北市、台中市、台南市升格（台中、台南為縣市合併），高雄縣市合併，台灣進入「五都」時代；2014 年桃園縣升格桃園市，形成今日六個直轄市（台北、新北、桃園、台中、台南、高雄）加上 13 縣與 3 個省轄市（基隆、新竹、嘉義），共 22 個縣市的格局。直轄市人口約占全國七成，區域治理與縣市合作成為新課題。",
+ units:[
+  ["台北市","直轄市","北","首都，人口約 250 萬。","台北市"],
+  ["新北市","直轄市","北","人口最多的直轄市，約 400 萬，2010 年由台北縣升格。","新北市"],
+  ["桃園市","直轄市","北","2014 年升格，國際機場與工業重鎮，人口約 230 萬。","桃園市"],
+  ["台中市","直轄市","中","2010 年縣市合併升格，人口約 285 萬。","台中市"],
+  ["台南市","直轄市","南","2010 年縣市合併升格，古都，人口約 186 萬。","台南市"],
+  ["高雄市","直轄市","南","2010 年縣市合併，面積最大的直轄市，人口約 273 萬。","高雄市"],
+  ["基隆市","市（省轄市）","北","北台灣港都，人口約 36 萬。","基隆市"],
+  ["新竹市","市（省轄市）","北","科學園區所在，人口約 45 萬。","新竹市"],
+  ["嘉義市","市（省轄市）","南","阿里山門戶，人口約 26 萬。","嘉義市"],
+  ["新竹縣","縣","北","竹北人口快速成長，人口約 59 萬。","新竹縣"],
+  ["苗栗縣","縣","中","客家大縣，人口約 54 萬。","苗栗縣"],
+  ["彰化縣","縣","中","人口約 124 萬，為人口最多的縣。","彰化縣"],
+  ["南投縣","縣","中","唯一不靠海的縣，人口約 48 萬。","南投縣"],
+  ["雲林縣","縣","中","農業大縣，人口約 66 萬。","雲林縣"],
+  ["嘉義縣","縣","南","人口約 48 萬，阿里山與嘉南平原。","嘉義縣"],
+  ["屏東縣","縣","南","人口約 79 萬，國境之南。","屏東縣"],
+  ["宜蘭縣","縣","東","人口約 45 萬，蘭陽平原。","宜蘭縣"],
+  ["花蓮縣","縣","東","面積最大縣，人口約 32 萬。","花蓮縣"],
+  ["台東縣","縣","東","人口約 21 萬，含蘭嶼、綠島。","台東縣"],
+  ["澎湖縣","縣","離島","人口約 10 萬，群島觀光。","澎湖縣"],
+  ["金門縣","縣","離島","人口約 14 萬，小三通與戰地觀光。","金門縣"],
+  ["連江縣","縣","離島","馬祖列島，人口約 1.4 萬，為人口最少的縣。","連江縣"]
+ ],
+ events:[
+  ["2010 年","五都改制：新北市升格、台中與台南縣市合併升格、高雄縣市合併。"],
+  ["2014 年","桃園縣升格桃園市，六都成形。"],
+  ["2018 年","台灣省政府等省級機關正式走入歷史（預算歸零）。"],
+  ["2020 年","台灣人口達約 2,356 萬高峰後緩步下降。"],
+  ["2024 年","全國人口約 2,340 萬，六都約占七成。"]
+ ]}
+];
+/* 縣市沿革：[縣市, [[時代, 說明], ...]] */
+var COUNTIES=[
+["台北",[["史前／原住民","凱達格蘭族分布於台北盆地，艋舺、大龍峒、錫口為重要聚落。"],["荷西時期","西班牙人在淡水、基隆建城；1642 年後荷蘭接管北部。"],["清領時期","1709 年陳賴章墾號開墾大加蚋；1875 年設台北府，1884 年台北城完工；屬淡水縣。"],["日治時期","台北州州治，1920 年設台北市，為台灣總督府所在地。"],["戰後","1945 年為省轄市；1967 年升格直轄市，1968 年併入景美、木柵、南港、內湖、士林、北投。"],["現代","直轄市，首都所在，人口約 250 萬。"]]],
+["新北",[["史前／原住民","凱達格蘭族與泰雅族分布沿海與山區。"],["清領時期","屬淡水縣與基隆廳，板橋、新莊、淡水為重要市鎮。"],["日治時期","屬台北州，板橋、淡水、新莊等郡。"],["戰後","1946 年設台北縣；人口隨都市化快速成長。"],["現代","2010 年升格新北市，為人口最多的直轄市。"]]],
+["桃園",[["史前／原住民","凱達格蘭族、道卡斯族與泰雅族分布。"],["清領時期","屬淡水廳／新竹縣，桃仔園（今桃園）為市鎮；埤塘灌溉發達。"],["日治時期","屬新竹州桃園郡、中壢郡。"],["戰後","1950 年設桃園縣；國際機場（1979 年啟用）與工業區帶動成長。"],["現代","2014 年升格桃園市，第六都。"]]],
+["新竹",[["史前／原住民","道卡斯族竹塹社為著名大社。"],["清領時期","屬淡水廳，1875 年設新竹縣；竹塹城為北台重要城市。"],["日治時期","新竹州州治，1920 年設新竹市（後曾廢市改街，1930 年復市）。"],["戰後","1950 年新竹縣市合併為新竹縣；1980 年科學園區成立；1982 年新竹市再升格省轄市。"],["現代","新竹市（省轄市）＋新竹縣，科技重鎮。"]]],
+["台中",[["史前／原住民","拍瀑拉、巴宰等族群分布，大肚王國聯盟所在。"],["清領時期","屬彰化縣／台灣縣；1887 年台灣府移治台中，建台灣省城（未完工）。"],["日治時期","台中州州治，1920 年設台中市，市區改正棋盤街道。"],["戰後","台中市（省轄市）與台中縣並立；中部科學園區帶動發展。"],["現代","2010 年縣市合併升格台中市直轄市。"]]],
+["彰化",[["史前／原住民","巴布薩族分布彰化平原。"],["清領時期","1723 年設彰化縣，建彰化城；鹿港為重要貿易港。"],["日治時期","屬台中州彰化郡、員林郡、北斗郡。"],["戰後","1950 年設彰化縣（曾設彰化市後併回）。"],["現代","彰化縣，人口最多的縣，鹿港保存古蹟聚落。"]]],
+["南投",[["史前／原住民","邵族居日月潭，布農、泰雅族分布山區。"],["清領時期","屬彰化縣／台灣縣，設埔里社廳管理內山。"],["日治時期","屬台中州南投郡、能高郡（埔里）。"],["戰後","1950 年設南投縣，為唯一不靠海的縣。"],["現代","南投縣，日月潭、清境、玉山門戶。"]]],
+["雲林",[["史前／原住民","洪雅族、巴布薩族分布。"],["清領時期","屬諸羅／嘉義縣與彰化縣；1887 年新設雲林縣，縣治斗六。"],["日治時期","屬台南州斗六郡、虎尾郡、北港郡。"],["戰後","1950 年設雲林縣，農業大縣。"],["現代","雲林縣，濁水溪沖積平原與六輕工業區。"]]],
+["嘉義",[["史前／原住民","洪雅族、鄒族分布平原與阿里山。"],["清領時期","1704 年設諸羅縣；1787 年林爽文事件後改名嘉義縣。"],["日治時期","屬台南州嘉義市、嘉義郡；阿里山林業鐵路通車（1912 年）。"],["戰後","1950 年設嘉義縣；1982 年嘉義市升格省轄市。"],["現代","嘉義市（省轄市）＋嘉義縣，阿里山門戶。"]]],
+["台南",[["史前／原住民","西拉雅族新港社、蕭壟社、麻豆社、目加溜灣社分布。"],["荷西時期","大員（安平）熱蘭遮城與赤崁普羅民遮城，荷蘭統治中心。"],["明鄭時期","承天府所在，東都／東寧首府，建孔廟。"],["清領時期","台灣府治（今台南），1887 年改台南府、安平縣；台灣最早的城市。"],["日治時期","台南州州治，1920 年設台南市。"],["戰後","台南市（省轄市）與台南縣並立。"],["現代","2010 年縣市合併升格台南市直轄市，古都。"]]],
+["高雄",[["史前／原住民","馬卡道族分布高雄平原。"],["明鄭時期","屬萬年州，屯田開墾。"],["清領時期","屬鳳山縣，左營鳳山縣城、打狗港漸興。"],["日治時期","高雄州州治，1924 年設高雄市，築港與工業發展。"],["戰後","1945 年省轄市；1979 年升格直轄市；高雄縣另立。"],["現代","2010 年縣市合併，面積最大的直轄市。"]]],
+["屏東",[["史前／原住民","排灣族、魯凱族居山區，馬卡道族居平原。"],["清領時期","屬鳳山縣；1875 年設恆春縣。"],["日治時期","屬高雄州屏東郡、東港郡、恆春郡。"],["戰後","1950 年設屏東縣。"],["現代","屏東縣，墾丁國家公園與農業重鎮。"]]],
+["宜蘭",[["史前／原住民","噶瑪蘭族分布蘭陽平原。"],["清領時期","1796 年吳沙率眾入墾；1812 年設噶瑪蘭廳，1875 年改宜蘭縣。"],["日治時期","屬台北州宜蘭郡、羅東郡、蘇澳郡。"],["戰後","1950 年設宜蘭縣。"],["現代","宜蘭縣，雪山隧道（2006 年通車）拉近與台北距離。"]]],
+["花蓮",[["史前／原住民","阿美族、太魯閣族、布農族分布。"],["清領時期","屬台東直隸州，1875 年開山撫番，設卑南廳轄地。"],["日治時期","花蓮港廳廳治，日本移民村（吉野村等）開發。"],["戰後","1946 年設花蓮縣。"],["現代","花蓮縣，面積最大的縣，太魯閣國家公園所在。"]]],
+["台東",[["史前／原住民","卑南、阿美、排灣、魯凱、布農、達悟等族群分布。"],["清領時期","1887 年設台東直隸州，州治卑南。"],["日治時期","台東廳廳治。"],["戰後","1945 年設台東縣。"],["現代","台東縣，含蘭嶼、綠島，縱谷與東海岸觀光。"]]],
+["澎湖",[["荷西時期","1622 年荷蘭人占澎湖，1624 年轉進大員。"],["明鄭時期","設澎湖安撫司。"],["清領時期","1731 年設澎湖廳，廳治媽宮（馬公）。"],["日治時期","先屬高雄州，1926 年設澎湖廳。"],["戰後","1945 年設澎湖縣。"],["現代","澎湖縣，群島縣，媽祖信仰與海洋觀光。"]]],
+["金門",[["明鄭時期","鄭成功以金門為反清基地，魯王墓所在。"],["清領時期","屬同安縣，金門鎮總兵駐地。"],["戰後","1949 年古寧頭戰役；戰地政務至 1992 年解除；2001 年小三通。"],["現代","金門縣，戰地觀光與高粱酒聞名。"]]],
+["連江（馬祖）",[["明清時期","漁民自福建連江一帶渡海定居，媽祖信仰隨之傳入，「馬祖」地名相傳源自媽祖靈穴傳說。"],["清領時期","屬連江縣（福建）轄地，漁民聚落。"],["戰後","1956 年實施戰地政務；1992 年解除。"],["現代","連江縣，馬祖列島，藍眼淚與戰地景觀。"]]]
+];
+var QUIZ=[
+ {q:"清代台灣最早設置的「一府三縣」是哪三縣？",opts:["台灣、鳳山、諸羅","淡水、新竹、宜蘭","彰化、雲林、苗栗","安平、嘉義、恆春"],a:0,why:"1684 年設台灣府，轄台灣、鳳山、諸羅三縣。"},
+ {q:"日治時期 1920 年地方制度改革後，台灣的行政區劃是？",opts:["三縣一廳","二十廳","五州二廳","十六縣五市"],a:2,why:"1920 年定為五州（台北、新竹、台中、台南、高雄）二廳（花蓮港、台東），1926 年增澎湖廳。"},
+ {q:"下列哪個城市在 2014 年升格，成為第六個直轄市？",opts:["新竹","桃園","彰化","基隆"],a:1,why:"桃園縣於 2014 年 12 月 25 日升格桃園市。"},
+ {q:"明鄭時期台灣的最高行政單位與首府是？",opts:["台灣府","承天府","台北府","台南府"],a:1,why:"鄭成功設承天府，府治在今台南，並設天興、萬年二縣。"},
+ {q:"宜蘭在清代最早的行政建置名稱是？",opts:["噶瑪蘭廳","淡水廳","基隆廳","埔里社廳"],a:0,why:"1812 年設噶瑪蘭廳，1875 年改宜蘭縣。"},
+ {q:"台灣建省是在哪一年？首任巡撫是誰？",opts:["1875 年，沈葆楨","1885 年，劉銘傳","1895 年，唐景崧","1684 年，施琅"],a:1,why:"1885 年台灣建省，劉銘傳為首任巡撫。"},
+ {q:"戰後台北市與高雄市分別在哪一年升格直轄市？",opts:["1967 年、1979 年","1950 年、1967 年","1979 年、2010 年","1967 年、2010 年"],a:0,why:"台北市 1967 年、高雄市 1979 年升格直轄市。"},
+ {q:"現代台灣共有幾個縣市（含直轄市）？",opts:["20 個","21 個","22 個","23 個"],a:2,why:"6 直轄市＋13 縣＋3 市，共 22 個。"}
+];
+var state={eraIndex:3,region:null,unit:null,county:null,quizIndex:0,quizScore:0,quizAnswered:false,quizDone:false};
+function era(){return ERAS[state.eraIndex];}
+function unitsOf(e,region){
+  return e.units.filter(function(u){return !region||u[2]===region;});
+}
+function searchCounties(q){
+  q=(q||"").trim();
+  if(!q)return COUNTIES.slice();
+  return COUNTIES.filter(function(c){
+    return c[0].indexOf(q)>=0||c[1].some(function(h){return h[1].indexOf(q)>=0;});
+  });
+}
+function selectEra(i){
+  state.eraIndex=Math.max(0,Math.min(ERAS.length-1,i|0));
+  state.unit=null;
+  renderEra();renderSchematic();renderUnits();renderEvents();
+  document.querySelectorAll("[data-era-tab]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(+b.getAttribute("data-era-tab")===state.eraIndex));
+  });
+  document.getElementById("eraSlider").value=state.eraIndex;
+  return era();
+}
+function selectRegion(r){
+  state.region=(state.region===r)?null:r;
+  renderSchematic();renderUnits();
+  return state.region;
+}
+function selectUnit(name){
+  var u=era().units.filter(function(x){return x[0]===name;})[0]||null;
+  state.unit=u;
+  var box=document.getElementById("unitDetail");
+  if(!u){box.style.display="none";box.innerHTML="";return null;}
+  box.style.display="block";
+  box.innerHTML="<b style='font-size:18px'>"+u[0]+"</b>（"+u[1]+"・"+REGION_LABEL[u[2]]+"）<br>"+u[3]+
+    "<br><span style='color:var(--accent2)'>約當今日："+u[4]+"</span>";
+  return u;
+}
+function selectCounty(name){
+  var c=COUNTIES.filter(function(x){return x[0]===name;})[0]||null;
+  state.county=c?c[0]:null;
+  document.querySelectorAll("[data-county]").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-county")===state.county));
+  });
+  var box=document.getElementById("countyDetail");
+  if(!c){box.innerHTML="";return null;}
+  box.innerHTML="<h3 style='margin:16px 0 0;font-size:20px'>"+c[0]+"沿革</h3>"+
+    "<ul class='county-timeline'>"+c[1].map(function(h){
+      return "<li><span class='era-name'>"+h[0]+"</span><span>"+h[1]+"</span></li>";
+    }).join("")+"</ul>";
+  return c;
+}
+function renderEra(){
+  var e=era();
+  document.getElementById("eraCard").innerHTML=
+    "<div class='era-head'><div class='era-badge'>"+e.icon+"</div><div>"+
+    "<h3>"+e.name+"</h3><div class='era-meta'>期間：<b>"+e.period+"</b>　制度：<b>"+e.system+"</b><br>"+
+    "約略人口：<b>"+e.population+"</b></div></div></div>"+
+    "<p style='margin:14px 0 0'>"+e.desc+"</p>";
+}
+var SCHEMATIC_CELLS=[
+ {region:"離島",label:"離島",sub:"澎湖・金馬",row:1,col:1},
+ {region:"北",label:"北部",sub:"",row:1,col:4},
+ {region:"中",label:"中部",sub:"",row:3,col:3},
+ {region:"東",label:"東部",sub:"",row:3,col:5},
+ {region:"南",label:"南部",sub:"",row:5,col:3}
+];
+function renderSchematic(){
+  var e=era(),box=document.getElementById("schematic");
+  box.innerHTML="";
+  SCHEMATIC_CELLS.forEach(function(cell){
+    var n=unitsOf(e,cell.region).length;
+    var b=document.createElement("button");
+    b.className="region-cell"+(state.region&&state.region!==cell.region?" dim":"");
+    b.style.background=e.color;
+    b.style.gridRow=cell.row+" / span 2";b.style.gridColumn=cell.col;
+    b.setAttribute("data-region",cell.region);
+    b.setAttribute("aria-pressed",String(state.region===cell.region));
+    b.innerHTML=cell.label+"<small>"+(cell.sub?cell.sub+"・":"")+n+" 個單位</small>";
+    b.addEventListener("click",function(){selectRegion(cell.region);});
+    box.appendChild(b);
+  });
+  document.getElementById("regionInfo").textContent=state.region
+    ?"目前篩選："+REGION_LABEL[state.region]+"（"+unitsOf(e,state.region).length+" 個單位）"
+    :"顯示全部區域（"+e.units.length+" 個單位）";
+}
+function renderUnits(){
+  var e=era(),list=unitsOf(e,state.region);
+  document.getElementById("unitsTitle").textContent=
+    "🏛️ "+e.name+"行政單位"+(state.region?"（"+REGION_LABEL[state.region]+"）":"")+"・"+list.length+" 個";
+  var grid=document.getElementById("unitGrid");grid.innerHTML="";
+  if(!list.length){
+    grid.innerHTML="<p style='color:var(--muted)'>此時代在此區域尚無正式行政單位（多為原住民部落或未開發地區）。</p>";
+  }
+  list.forEach(function(u){
+    var b=document.createElement("button");b.className="unit";
+    b.setAttribute("data-unit",u[0]);
+    b.innerHTML="<div class='uname'>"+u[0]+"</div><div class='utype'>"+u[1]+"・"+REGION_LABEL[u[2]]+"</div>"+
+      "<div class='umodern'>約當今日："+u[4]+"</div>";
+    b.addEventListener("click",function(){selectUnit(u[0]);});
+    grid.appendChild(b);
+  });
+  var box=document.getElementById("unitDetail");
+  box.style.display="none";box.innerHTML="";
+}
+function renderEvents(){
+  document.getElementById("eventList").innerHTML=era().events.map(function(ev){
+    return "<li><span class='yr'>"+ev[0]+"</span><span>"+ev[1]+"</span></li>";
+  }).join("");
+}
+function renderCountyChips(list){
+  var box=document.getElementById("countyChips");box.innerHTML="";
+  if(!list.length){box.innerHTML="<span style='color:var(--muted)'>找不到符合的縣市，請換個關鍵字。</span>";return;}
+  list.forEach(function(c){
+    var b=document.createElement("button");b.className="chip";
+    b.setAttribute("data-county",c[0]);
+    b.setAttribute("aria-pressed",String(state.county===c[0]));
+    b.textContent=c[0];
+    b.addEventListener("click",function(){selectCounty(c[0]);});
+    box.appendChild(b);
+  });
+}
+function renderQuiz(){
+  var box=document.getElementById("quizCard");
+  if(state.quizDone){
+    box.innerHTML="<p class='quiz-q'>🎉 測驗完成！得分 "+state.quizScore+" / "+QUIZ.length+"</p>"+
+      "<p style='color:var(--muted)'>"+(state.quizScore===QUIZ.length?"全對，你是台灣行政史達人！":
+        state.quizScore>=5?"很不錯，再複習一下時間軸就滿分了。":"沒關係，滑動上方時間軸再挑戰一次！")+"</p>"+
+      "<button class='btn' id='quizRestart'>再玩一次</button>";
+    document.getElementById("quizRestart").addEventListener("click",function(){
+      state.quizIndex=0;state.quizScore=0;state.quizAnswered=false;state.quizDone=false;renderQuiz();
+    });
+    return;
+  }
+  var q=QUIZ[state.quizIndex];
+  box.innerHTML="<p style='color:var(--muted);margin:0 0 6px'>第 "+(state.quizIndex+1)+" / "+QUIZ.length+
+    " 題　目前得分 "+state.quizScore+"</p><p class='quiz-q'>"+q.q+"</p>"+
+    "<div class='quiz-opts'>"+q.opts.map(function(o,i){
+      return "<button class='quiz-opt' data-quiz-opt='"+i+"'>"+o+"</button>";
+    }).join("")+"</div><div id='quizFeedback'></div>";
+  box.querySelectorAll("[data-quiz-opt]").forEach(function(b){
+    b.addEventListener("click",function(){answerQuiz(+b.getAttribute("data-quiz-opt"));});
+  });
+}
+function answerQuiz(i){
+  if(state.quizDone||state.quizAnswered)return null;
+  var q=QUIZ[state.quizIndex],correct=i===q.a;
+  state.quizAnswered=true;
+  if(correct)state.quizScore++;
+  document.querySelectorAll("[data-quiz-opt]").forEach(function(b){
+    var idx=+b.getAttribute("data-quiz-opt");
+    if(idx===q.a)b.classList.add("correct");
+    else if(idx===i)b.classList.add("wrong");
+    b.disabled=true;
+  });
+  var fb=document.getElementById("quizFeedback");
+  fb.innerHTML=(correct?"✅ 答對了！":"❌ 答錯了。")+q.why+
+    " <button class='btn' id='quizNext' style='margin-left:8px'>"+
+    (state.quizIndex===QUIZ.length-1?"看結果":"下一題")+"</button>";
+  document.getElementById("quizNext").addEventListener("click",function(){
+    state.quizIndex++;state.quizAnswered=false;
+    if(state.quizIndex>=QUIZ.length)state.quizDone=true;
+    renderQuiz();
+  });
+  return correct;
+}
+function init(){
+  var totalUnits=ERAS.reduce(function(s,e){return s+e.units.length;},0);
+  var totalEvents=ERAS.reduce(function(s,e){return s+e.events.length;},0);
+  document.getElementById("statBar").innerHTML=
+    "<span class='stat'><b>"+ERAS.length+"</b> 個時代</span>"+
+    "<span class='stat'><b>"+totalUnits+"</b> 個行政單位</span>"+
+    "<span class='stat'><b>"+totalEvents+"</b> 則大事紀</span>"+
+    "<span class='stat'><b>"+COUNTIES.length+"</b> 個縣市沿革</span>";
+  var tabs=document.getElementById("eraTabs");
+  ERAS.forEach(function(e,i){
+    var b=document.createElement("button");b.className="era-tab";
+    b.setAttribute("data-era-tab",i);b.setAttribute("aria-pressed","false");
+    b.innerHTML=e.icon+" "+e.name+"<small>"+e.period+"</small>";
+    b.addEventListener("click",function(){selectEra(i);});
+    tabs.appendChild(b);
+  });
+  document.getElementById("sliderTicks").innerHTML=
+    ERAS.map(function(e){return "<span>"+e.name.split("／")[0]+"</span>";}).join("");
+  document.getElementById("eraSlider").addEventListener("input",function(ev){
+    selectEra(+ev.target.value);
+  });
+  document.getElementById("overviewBody").innerHTML=ERAS.map(function(e,i){
+    return "<tr data-era-row='"+i+"'><td><b>"+e.icon+" "+e.name+"</b></td><td>"+e.period+"</td><td>"+
+      e.system+"</td><td>"+e.units.length+"</td><td>"+e.population+"</td></tr>";
+  }).join("");
+  document.querySelectorAll("[data-era-row]").forEach(function(tr){
+    tr.addEventListener("click",function(){
+      selectEra(+tr.getAttribute("data-era-row"));
+      try{document.getElementById("eraCard").scrollIntoView({behavior:"smooth"});}catch(e){}
+    });
+  });
+  var search=document.getElementById("countySearch");
+  search.addEventListener("input",function(){renderCountyChips(searchCounties(search.value));});
+  document.getElementById("countyClear").addEventListener("click",function(){
+    search.value="";renderCountyChips(COUNTIES);
+  });
+  renderCountyChips(COUNTIES);
+  selectCounty("台南");
+  selectEra(3);
+  renderQuiz();
+}
+window.__app={ERAS:ERAS,COUNTIES:COUNTIES,QUIZ:QUIZ,REGIONS:REGIONS,state:state,
+  era:era,unitsOf:unitsOf,searchCounties:searchCounties,selectEra:selectEra,
+  selectRegion:selectRegion,selectUnit:selectUnit,selectCounty:selectCounty,
+  answerQuiz:answerQuiz,renderQuiz:renderQuiz};
+init();
+</script>
+</body>
+</html>
